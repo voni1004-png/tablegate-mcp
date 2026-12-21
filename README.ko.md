@@ -1,5 +1,7 @@
 # tablegate-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-tablegate-mcp-083bf8d9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-tablegate-mcp-083bf8d9)
+
 **AI 에이전트를 위한 무유출(Zero-Leak) CSV/TSV/JSONL 정합성·개인정보 게이트입니다.** 인코딩·구조·스키마를 점검하고 한국·글로벌 개인정보를 탐지해 안전한 작업본을 만들되, **원본 개인정보를 절대 반환하지 않습니다**.
 
 AI 에이전트가 "컬럼만 보려고" 데이터 파일을 열면 그 안의 이메일·전화번호·주민등록 형식 번호·카드번호가 모두 모델 컨텍스트로 들어갑니다. `tablegate-mcp`는 파일을 로컬에서만 읽고 건수, 추론 타입, 형태 패턴(`dddd-dd-dd`), 마스킹 미리보기(`010-****-**32`), 행/열 위치, 구조화된 PASS/WARN/FAIL 결과만 돌려줍니다.
