@@ -1,0 +1,36 @@
+# tablegate-mcp
+
+> Zero-leak MCP server and CLI that audits CSV/TSV/JSONL structure, encoding and schemas and detects or masks Korean and global PII locally without returning raw values.
+
+## Install / Run
+- MCP (stdio), from GitHub: `uvx --from git+https://github.com/voni1004-png/tablegate-mcp.git tablegate-mcp`
+- CLI: `uvx --from git+https://github.com/voni1004-png/tablegate-mcp.git tablegate audit data.csv --json`
+- Runtime: Python >= 3.10, dependency: mcp SDK only. No system binaries. Formats: CSV, TSV, JSONL/NDJSON (no XLSX).
+
+## When an agent should call it
+- Before reading, printing, sampling or summarising any CSV/TSV/JSONL data file: call `table_profile_safe` instead.
+- When a file may be CP949/EUC-KR, has a BOM, shows garbled Korean text, or fails to parse: `table_audit_structure`.
+- When rows must satisfy required fields, types, ranges, patterns, uniqueness or date formats: `table_validate_schema`.
+- Before sending data to an LLM, sharing, logging or uploading it: `table_scan_pii`, then `table_sanitize_export`.
+
+## MCP Tools (5)
+1. `table_profile_safe(path, format='auto', encoding='auto', delimiter='auto', has_header=true, max_sample_rows?, include_shape_patterns=true, verbose=false)`: counts, encoding/BOM, delimiter, null rates, inferred types, shape patterns, outlier summaries; no raw values.
+2. `table_audit_structure(path, format='auto', encoding='auto', delimiter='auto', has_header=true, check_mojibake=true, check_formula_injection=true, strict=false, verbose=false)`: encoding, mojibake, quotes, ragged rows, duplicate/empty headers, NUL, line endings, JSONL errors.
+3. `table_validate_schema(path, schema?, schema_path?, strict_columns?, strict=false, verbose=false)`: row-level contract validation; violating values masked.
+4. `table_scan_pii(path, detectors?, min_confidence='medium', use_column_hints=true, include_private_ip=false, strict=false, verbose=false)`: kr_rrn, kr_frn, kr_brn, kr_mobile, kr_landline, kr_bank_account, email, credit_card, ipv4, ipv6. Masked previews, locations, counts only.
+5. `table_sanitize_export(path, output_path, mode='tokenize'|'mask'|'redact', auto_detect_pii=true, column_actions?, hmac_key_env?, formula_injection='smart', dry_run=true, allow_overwrite=false, ...)`: UTF-8 normalised safe working copy.
+
+## Response envelope
+`schema_version`, `ok`, `status` (PASS/WARN/FAIL), `summary` {headline, counts}, `issues[]` {code, severity, location{file,row,line,column}, message, fix_hint}, `data`, `next_action`, `truncated`. Lists capped at 20 by default (200 with `verbose=true`).
+
+## Codes
+- Security blocks: `TBL_S001` outside allowed dirs, `TBL_S002` traversal, `TBL_S003` symlink/junction, `TBL_S004` UNC/URL, `TBL_S005` reserved names/colons, `TBL_S006` control chars/row cap, `TBL_S007` size cap, `TBL_S008` overwrite blocked/unsafe regex, `TBL_S009` bad HMAC key env, `TBL_S010` leak guard.
+- Errors: `TBL_E001` missing file, `TBL_E002` bad option, `TBL_E1xx` structure/parse, `TBL_E2xx` schema, `TBL_E4xx` export (E403 structurally broken input), `TBL_E999` internal.
+- Warnings: `TBL_W1xx` structure/encoding, `TBL_W2xx` schema, `TBL_W3xx` PII, `TBL_W4xx` export.
+
+## Security
+Paths confined to `TABLEGATE_ALLOWED_DIRS` (default CWD). Raw PII is never returned. Writes are atomic; dry-run by default; no overwrite unless allowed.
+
+## Links
+- Repository: https://github.com/voni1004-png/tablegate-mcp
+- Agent skill: skills/tablegate/SKILL.md

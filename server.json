@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voni1004-png/tablegate-mcp",
+  "title": "tablegate MCP",
+  "description": "Zero-leak CSV/TSV/JSONL integrity and PII gate for AI agents: encoding, structure, schema checks and local Korean/global PII masking. Never returns raw PII.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/voni1004-png/tablegate-mcp",
+  "repository": {
+    "url": "https://github.com/voni1004-png/tablegate-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "tablegate-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TABLEGATE_ALLOWED_DIRS",
+          "description": "Optional OS-separated allow-list of folders the server may read or write (defaults to current working directory).",
+          "isRequired": false
+        },
+        {
+          "name": "TABLEGATE_MAX_FILE_BYTES",
+          "description": "Optional size cap for table files in bytes (default 33554432).",
+          "isRequired": false
+        },
+        {
+          "name": "TABLEGATE_HMAC_KEY",
+          "description": "Optional HMAC key for deterministic tokenization; if unset, a process-ephemeral key is used.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

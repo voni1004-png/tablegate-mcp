@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tablegate-mcp"
+version = "0.1.0"
+description = "Zero-leak MCP server and CLI that audits CSV/TSV/JSONL structure, encoding and schemas and detects or masks Korean and global PII locally without returning raw values."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "DG K" },
+]
+keywords = [
+  "mcp",
+  "csv",
+  "tsv",
+  "jsonl",
+  "pii",
+  "data-quality",
+  "masking",
+  "encoding",
+  "ai-agents",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+tablegate-mcp = "tablegate_mcp.server:main"
+tablegate = "tablegate_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/voni1004-png/tablegate-mcp"
+Repository = "https://github.com/voni1004-png/tablegate-mcp"
+Issues = "https://github.com/voni1004-png/tablegate-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tablegate_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/skills",
+  "/README.md",
+  "/README.ko.md",
+  "/llms.txt",
+  "/server.json",
+  "/smithery.yaml",
+  "/mcp.json",
+  "/.mcp.json",
+  "/.github",
+  "/LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

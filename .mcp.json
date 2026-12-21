@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "tablegate": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/voni1004-png/tablegate-mcp.git",
+        "tablegate-mcp"
+      ],
+      "env": {
+        "TABLEGATE_ALLOWED_DIRS": "."
+      }
+    }
+  }
+}

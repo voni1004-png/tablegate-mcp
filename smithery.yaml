@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      allowedDirs:
+        type: string
+        description: "Optional allow-list of folders the server may read or write, separated by the OS path separator (TABLEGATE_ALLOWED_DIRS)."
+  commandFunction: |-
+    (config) => ({
+      command: "uvx",
+      args: ["--from", "git+https://github.com/voni1004-png/tablegate-mcp.git", "tablegate-mcp"],
+      env: {
+        ...(config.allowedDirs ? { TABLEGATE_ALLOWED_DIRS: config.allowedDirs } : {})
+      }
+    })
