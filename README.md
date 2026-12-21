@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.voni1004-png/tablegate-mcp -->
 # tablegate-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-voni1004-png-tablegate-mcp-083bf8d9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-voni1004-png-tablegate-mcp-083bf8d9)
+
 [![tablegate-mcp on Glama](https://glama.ai/mcp/servers/voni1004-png/tablegate-mcp/badges/score.svg)](https://glama.ai/mcp/servers/voni1004-png/tablegate-mcp)
 
 **Zero-leak CSV / TSV / JSONL integrity and PII gate for AI agents.** Audit encoding, structure and schemas, detect Korean and global PII, and export a safe working copy, **without ever returning raw personal data**.
